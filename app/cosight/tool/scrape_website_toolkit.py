@@ -58,6 +58,7 @@ class ScrapeWebsiteTool:
     async def _run(
             self,
             website_url: str,
+            preserve_format: bool = False,
     ) -> Any:
         page = requests.get(
             website_url,
@@ -71,35 +72,54 @@ class ScrapeWebsiteTool:
         page.encoding = page.apparent_encoding
         parsed = BeautifulSoup(page.text, "html.parser")
 
-        text = parsed.get_text(" ")
-        text = re.sub("[ \t]+", " ", text)
-        text = re.sub("\\s+\n\\s+", "\n", text)
+        if preserve_format:
+            # 保留格式模式：保持原始的换行和缩进
+            # 特别适用于诗歌、代码等格式敏感的内容
+            text = parsed.get_text("\n")
+            # 只移除过多的空行（3个以上连续换行压缩为2个）
+            text = re.sub("\n{3,}", "\n\n", text)
+        else:
+            # 标准模式：清理多余空格和换行
+            text = parsed.get_text(" ")
+            text = re.sub("[ \t]+", " ", text)
+            text = re.sub("\\s+\n\\s+", "\n", text)
         return text
 
 
-def fetch_website_content(website_url):
+def fetch_website_content(website_url, preserve_format=False):
+    """获取网页内容
+
+    Args:
+        website_url: 网页URL
+        preserve_format: 是否保留原始格式（适用于诗歌、代码等）
+                        默认False会清理多余空格，True则保留换行和缩进
+
+    Returns:
+        网页文本内容
+    """
     try:
         if not is_valid_url(website_url):
             return f'current url is not valid: {website_url}'
-        
+
         # 检查URL是否指向PDF文件
         if website_url.lower().endswith('.pdf') or _is_pdf_url(website_url):
             logger.info(f'Detected PDF URL: {website_url}, using PDF parser instead')
             return _fetch_pdf_content(website_url)
-        
+
         # 对于普通网页，使用原有的抓取逻辑
         scrapeWebsiteTool = ScrapeWebsiteTool(website_url)
-        logger.info(f'starting fetch {website_url} Content')
+        format_mode = "format-preserving" if preserve_format else "standard"
+        logger.info(f'starting fetch {website_url} Content (mode: {format_mode})')
         # 检查是否在事件循环中
         try:
             loop = asyncio.get_running_loop()
             # 如果已经在事件循环中，创建新任务
-            task = loop.create_task(scrapeWebsiteTool._run(website_url))
+            task = loop.create_task(scrapeWebsiteTool._run(website_url, preserve_format=preserve_format))
             return loop.run_until_complete(task)
         except RuntimeError:
             # 如果没有事件循环，创建新的
             loop = asyncio.new_event_loop()
-            return loop.run_until_complete(scrapeWebsiteTool._run(website_url))
+            return loop.run_until_complete(scrapeWebsiteTool._run(website_url, preserve_format=preserve_format))
     except Exception as e:
         logger.error(f"fetch_website_content error {str(e)}", exc_info=True)
         # 确保返回的是字符串而不是协程

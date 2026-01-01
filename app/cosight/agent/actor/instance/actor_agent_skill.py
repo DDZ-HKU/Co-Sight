@@ -778,3 +778,188 @@ def fetch_website_images_only_skill():
         )
     }
 
+
+def fetch_website_content_preserve_format_skill():
+    return {
+        'skill_name': 'fetch_website_content_preserve_format',
+        'skill_type': "function",
+        'display_name_zh': '网页内容抓取（保留格式）',
+        'display_name_en': 'Fetch Website Content (Preserve Format)',
+        'description_zh': '抓取网页内容并保留原始格式，适用于诗歌、代码、格式化文本等需要保持缩进和换行的内容',
+        'description_en': 'Fetch website content while preserving original formatting, suitable for poetry, code, formatted text that requires maintaining indentation and line breaks',
+        'semantic_apis': ["api_browser_simulation"],
+        'function': SkillFunction(
+            id='5c44f9ad-be5c-4e6c-a9d8-1426b23828a4',
+            name='app.cosight.tool.scrape_website_toolkit.fetch_website_content',
+            description_zh='抓取网页内容并保留原始的换行和缩进格式，特别适合诗歌、代码片段等格式敏感的内容',
+            description_en='Fetch website content while preserving original line breaks and indentation, especially suitable for poetry, code snippets and other format-sensitive content',
+            parameters={
+                "type": "object",
+                "properties": {
+                    "website_url": {
+                        "type": "string",
+                        "description_zh": "要抓取的网页URL",
+                        "description_en": "Website URL to scrape"
+                    },
+                    "preserve_format": {
+                        "type": "boolean",
+                        "description_zh": "是否保留格式（默认True，保留换行和缩进）",
+                        "description_en": "Whether to preserve format (default True, preserve line breaks and indentation)",
+                        "default": True
+                    }
+                },
+                "required": ["website_url"]
+            }
+        )
+    }
+
+
+def searxng_search_skill():
+    """SearXNG 通用搜索技能 - 隐私保护的元搜索引擎"""
+    return {
+        'skill_name': 'searxng_search',
+        'skill_type': "function",
+        'display_name_zh': 'SearXNG 搜索',
+        'display_name_en': 'SearXNG Search',
+        'description_zh': '使用 SearXNG 元搜索引擎搜索信息。SearXNG 会聚合多个搜索引擎（Google、Bing、DuckDuckGo 等）的结果，提供更全面的信息。支持多种搜索类别（通用、新闻、图片等）和自定义搜索引擎。',
+        'description_en': 'Search information using SearXNG metasearch engine. SearXNG aggregates results from multiple search engines (Google, Bing, DuckDuckGo, etc.) to provide comprehensive information. Supports multiple categories (general, news, images, etc.) and custom search engines.',
+        'semantic_apis': ["api_search"],
+        'function': SkillFunction(
+            id='9a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c5d',
+            name='app.cosight.tool.searxng_toolkit.SearXNGToolkit.searxng_search',
+            description_zh='使用 SearXNG 元搜索引擎进行通用搜索，聚合多个搜索引擎结果',
+            description_en='Perform general search using SearXNG metasearch engine, aggregating results from multiple search engines',
+            parameters={
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description_zh": "搜索查询内容",
+                        "description_en": "Search query"
+                    },
+                    "categories": {
+                        "type": "string",
+                        "description_zh": "搜索类别（可选）：general（通用）、news（新闻）、images（图片）、videos（视频）、files（文件）、science（科学）等",
+                        "description_en": "Search category (optional): general, news, images, videos, files, science, etc.",
+                        "default": "general"
+                    },
+                    "engines": {
+                        "type": "string",
+                        "description_zh": "指定搜索引擎（可选）：逗号分隔的引擎列表，如 'google,bing,duckduckgo'。不指定则使用所有可用引擎",
+                        "description_en": "Specify search engines (optional): comma-separated list like 'google,bing,duckduckgo'. If not specified, all available engines will be used",
+                        "default": None
+                    },
+                    "language": {
+                        "type": "string",
+                        "description_zh": "搜索语言（可选）：如 'en'（英语）、'zh'（中文）等",
+                        "description_en": "Search language (optional): e.g., 'en' (English), 'zh' (Chinese), etc.",
+                        "default": "en"
+                    },
+                    "time_range": {
+                        "type": "string",
+                        "description_zh": "时间范围（可选）：day（一天内）、week（一周内）、month（一个月内）、year（一年内）",
+                        "description_en": "Time range (optional): day, week, month, year",
+                        "default": None
+                    },
+                    "max_results": {
+                        "type": "integer",
+                        "description_zh": "最大返回结果数（默认：10）",
+                        "description_en": "Maximum number of results to return (default: 10)",
+                        "default": 10
+                    }
+                },
+                "required": ["query"]
+            }
+        )
+    }
+
+
+def searxng_image_search_skill():
+    """SearXNG 图片搜索技能"""
+    return {
+        'skill_name': 'searxng_image_search',
+        'skill_type': "function",
+        'display_name_zh': 'SearXNG 图片搜索',
+        'display_name_en': 'SearXNG Image Search',
+        'description_zh': '使用 SearXNG 搜索图片，聚合多个图片搜索引擎的结果',
+        'description_en': 'Search images using SearXNG, aggregating results from multiple image search engines',
+        'semantic_apis': ["api_search"],
+        'function': SkillFunction(
+            id='9a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c6e',
+            name='app.cosight.tool.searxng_toolkit.SearXNGToolkit.searxng_image_search',
+            description_zh='使用 SearXNG 搜索图片',
+            description_en='Search images using SearXNG',
+            parameters={
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description_zh": "图片搜索查询内容",
+                        "description_en": "Image search query"
+                    },
+                    "language": {
+                        "type": "string",
+                        "description_zh": "搜索语言（可选）：如 'en'（英语）、'zh'（中文）等",
+                        "description_en": "Search language (optional): e.g., 'en' (English), 'zh' (Chinese), etc.",
+                        "default": "en"
+                    },
+                    "max_results": {
+                        "type": "integer",
+                        "description_zh": "最大返回结果数（默认：10）",
+                        "description_en": "Maximum number of results to return (default: 10)",
+                        "default": 10
+                    }
+                },
+                "required": ["query"]
+            }
+        )
+    }
+
+
+def searxng_news_search_skill():
+    """SearXNG 新闻搜索技能"""
+    return {
+        'skill_name': 'searxng_news_search',
+        'skill_type': "function",
+        'display_name_zh': 'SearXNG 新闻搜索',
+        'display_name_en': 'SearXNG News Search',
+        'description_zh': '使用 SearXNG 搜索新闻，聚合多个新闻搜索引擎的结果',
+        'description_en': 'Search news using SearXNG, aggregating results from multiple news search engines',
+        'semantic_apis': ["api_search"],
+        'function': SkillFunction(
+            id='9a1b2c3d-4e5f-6a7b-8c9d-0e1f2a3b4c7f',
+            name='app.cosight.tool.searxng_toolkit.SearXNGToolkit.searxng_news_search',
+            description_zh='使用 SearXNG 搜索新闻',
+            description_en='Search news using SearXNG',
+            parameters={
+                "type": "object",
+                "properties": {
+                    "query": {
+                        "type": "string",
+                        "description_zh": "新闻搜索查询内容",
+                        "description_en": "News search query"
+                    },
+                    "time_range": {
+                        "type": "string",
+                        "description_zh": "时间范围（可选）：day（一天内）、week（一周内，默认）、month（一个月内）、year（一年内）",
+                        "description_en": "Time range (optional): day, week (default), month, year",
+                        "default": "week"
+                    },
+                    "language": {
+                        "type": "string",
+                        "description_zh": "搜索语言（可选）：如 'en'（英语）、'zh'（中文）等",
+                        "description_en": "Search language (optional): e.g., 'en' (English), 'zh' (Chinese), etc.",
+                        "default": "en"
+                    },
+                    "max_results": {
+                        "type": "integer",
+                        "description_zh": "最大返回结果数（默认：10）",
+                        "description_en": "Maximum number of results to return (default: 10)",
+                        "default": 10
+                    }
+                },
+                "required": ["query"]
+            }
+        )
+    }
+

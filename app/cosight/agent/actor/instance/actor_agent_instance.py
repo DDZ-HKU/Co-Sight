@@ -64,8 +64,14 @@ def create_actor_template(template_name, work_space_path):
                    fetch_website_content_skill(),
                    fetch_website_content_with_images_skill(),
                    fetch_website_images_only_skill(),
+                   fetch_website_content_preserve_format_skill(),
                    # search_duckgo_skill(),
-                   search_wiki_skill(),
+                   # DISABLED: Wikipedia Search (replaced by SearXNG)
+                   # search_wiki_skill(),
+                   # SearXNG is the ONLY enabled search engine
+                   searxng_search_skill(),
+                   searxng_image_search_skill(),
+                   searxng_news_search_skill(),
                    audio_recognition_skill(),
                    ask_question_about_video_skill()],
         # , terminate_skill(), browser_use_skill()
@@ -80,8 +86,16 @@ def create_actor_template(template_name, work_space_path):
 
 
 def load_search_skill(template_content):
+    """Load additional search skills based on API keys.
+
+    NOTE: Google and Tavily search are DISABLED - SearXNG is the only search engine.
+    This function is kept for backward compatibility but does not load any search skills.
+    """
     import os
-    if os.environ.get("GOOGLE_API_KEY", "") and os.environ.get("SEARCH_ENGINE_ID", ""):
-        template_content['skills'].extend([search_google_skill()])
-    if os.environ.get("TAVILY_API_KEY", ""):
-        template_content['skills'].extend([tavily_search_skill(), search_image_skill()])
+    # DISABLED: Google Search (replaced by SearXNG)
+    # if os.environ.get("GOOGLE_API_KEY", "") and os.environ.get("SEARCH_ENGINE_ID", ""):
+    #     template_content['skills'].extend([search_google_skill()])
+    # DISABLED: Tavily Search (replaced by SearXNG)
+    # if os.environ.get("TAVILY_API_KEY", ""):
+    #     template_content['skills'].extend([tavily_search_skill(), search_image_skill()])
+    pass
